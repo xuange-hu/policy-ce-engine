@@ -25,7 +25,7 @@ python -m policy_ce_engine --trace /tmp/trace.json --policy /tmp/policy.json --f
 ```
 policy-ce-engine: 1 decision(s), 1 denied
   deny   high   EXFIL @call#2: read then exfil (matched #1:file.read, #2:net.post)
-note: decisions are deterministic over the given sequence; real agents may interleave calls...
+note: decisions are deterministic over the given sequence; real agents may interleave calls — evaluate complete traces, not prefixes
 ```
 
 ## 为什么不一样
@@ -38,7 +38,7 @@ note: decisions are deterministic over the given sequence; real agents may inter
 ## 验证
 
 ```bash
-PYTHONPATH=src python -m pytest -q -o addopts=
+PYTHONPATH=src python -m pytest -q
 ```
 
 ## 扩展方向
