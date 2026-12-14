@@ -8,6 +8,7 @@ version = "0.1.0"
 description = "Declarative CEP-style policy engine for agent tool-call sequences"
 requires-python = ">=3.10"
 dependencies = []
+license = { text = "MIT" }
 
 [project.scripts]
 policy-ce-engine = "policy_ce_engine.__main__:main"

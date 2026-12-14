@@ -4,6 +4,13 @@
 
 零依赖。CEP（复杂事件处理）风格：规则写「先读文件、再 POST 到网络」这种**序列模式**，抓住逐个调用看都合法、连起来才是攻击的行为。
 
+## 安装
+
+```bash
+pip install "git+https://github.com/xuange-hu/policy-ce-engine.git"
+policy-ce-engine --help  # 装完直接可用；不想装就用 python -m policy_ce_engine
+```
+
 ## 3 步跑通
 
 ```bash
