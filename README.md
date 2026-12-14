@@ -1,4 +1,5 @@
 # policy-ce-engine
+[![ci](https://github.com/xuange-hu/policy-ce-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/xuange-hu/policy-ce-engine/actions/workflows/ci.yml)
 
 **Agent 工具调用的声明式策略引擎——不只是单调用 allowlist，而是匹配「调用序列」。**
 
