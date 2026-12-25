@@ -25,13 +25,17 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--fail-on-deny", action="store_true")
     args = ap.parse_args(argv)
 
-    with open(args.trace, encoding="utf-8") as fh:
-        trace_data = json.load(fh)
-    calls = [Call(seq=int(c.get("seq", i + 1)), tool=str(c.get("tool", "")),
-                  resource=str(c.get("resource", "")), action=str(c.get("action", "")))
-             for i, c in enumerate(trace_data)]
-    with open(args.policy, encoding="utf-8") as fh:
-        policy = json.load(fh)
+    try:
+        with open(args.trace, encoding="utf-8") as fh:
+            trace_data = json.load(fh)
+        calls = [Call(seq=int(c.get("seq", i + 1)), tool=str(c.get("tool", "")),
+                      resource=str(c.get("resource", "")), action=str(c.get("action", "")))
+                 for i, c in enumerate(trace_data)]
+        with open(args.policy, encoding="utf-8") as fh:
+            policy = json.load(fh)
+    except (OSError, ValueError, TypeError, AttributeError) as exc:
+        print(f"policy-ce-engine: error: {exc}", file=sys.stderr)
+        return 2
     report = evaluate(calls, policy)
 
     if args.format == "json":

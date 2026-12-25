@@ -65,3 +65,7 @@ def test_cli_formats_and_gate(tmp_path):
     data = json.loads(js.stdout)
     assert data["denied_count"] == 1
     assert gate.returncode == 1
+
+def test_missing_or_invalid_input_exits_two(tmp_path):
+    from policy_ce_engine.__main__ import main
+    assert main(['--trace', str(tmp_path / 'missing-input'), '--policy', str(tmp_path / 'missing-input')]) == 2
